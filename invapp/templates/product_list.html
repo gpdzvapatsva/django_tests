@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Products</h1>
+<table border="1">
+    <form method="POST" action="{% url 'products' %}">
+        {% csrf_token %}
+        <tr><th>ID</th><th>Product Name</th><th>TYPE</th><th>Price</th><th>Quantity</th></tr>
+        <tr>
+          {%  for field in form  %}
+            <td>{{field}}</td>
+            {% endfor %}
+            <td><button name="save">SAVE</button></td>
+        </tr>
+
+
+    {% for x in myproducts %}
+    <tr>
+        <td>{{x.id}}</td>
+         <td>{{x.product_name}}</td>
+        <td>{{x.type}}</td>
+        <td>{{x.price}}</td>
+         <td>{{x.quantity}}</td>
+        <td><button formnovalidate name="edit" value="{{x.id}}">EDIT</button></td>
+         <td><button formnovalidate name="delete" value="{{x.id}}">DELETE</button></td>
+    </tr>
+{% endfor %}
+        </form>
+</table>
+<a href ="{ url ' products_create'}">CREATE NEW PRODUCT</a>
+</body>
+</html>
